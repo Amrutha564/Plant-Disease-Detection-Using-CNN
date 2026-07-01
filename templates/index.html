@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<title>Plant Disease Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+    <h1>🌿 Plant Disease Detection System</h1>
+    {% if username %}
+<h3>Welcome, {{ username }} 👋</h3>
+{% endif %}
+    <p class="sub">CNN Based Leaf Disease Classification</p>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+       <input type="file" name="file" class="form-control" required>
+        <br><br>
+        <button type="submit" class="btn btn-success btn-lg">
+    🔍 Predict Disease
+</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result-card">
+        <h2>Prediction Result</h2>
+
+        <div class="label">🌱 Disease</div>
+        <p>{{ prediction }}</p>
+
+        <div class="label">📊 Confidence</div>
+        <p style="font-size:24px;
+                   font-weight:bold; color:#2e7d32;">
+            {{ confidence }}%
+        </p>
+        </div>
+
+        <div class="label">💡 Suggestion</div>
+        <div class="suggestion">{{ suggestion }}</div>
+
+        <img src="{{ image_path }}" alt="Leaf">
+
+        <br><br>
+
+            <a href="/download">
+    <button type="button" class="btn btn-primary btn-lg">
+        📄 Download PDF Report
+    </button>
+</a>
+        </a>
+    </div>
+    {% endif %}
+
+
+
+    <footer>
+        Developed by <b>Amrutha Suvarna</b><br>
+        B.Tech AIML • CNN Plant Disease Detection
+    </footer>
+</div>
+
+</body>
+</html>
